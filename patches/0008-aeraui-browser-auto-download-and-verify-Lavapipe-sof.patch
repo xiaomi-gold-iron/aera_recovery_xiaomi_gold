@@ -129,7 +129,7 @@ index 7d80bd8..3feba55 100644
  constexpr unsigned long kTmpfs = 0x01021994, kRamfs = 0x858458f6;
 +constexpr char kBrowserSwDir[] = "/data/aera-recovery/browser-sw";
 +constexpr char kBrowserSwUrl[] =
-+    "https://raw.githubusercontent.com/ayusc/recovery_xiaomi_gold/browser-sw/browser-sw-arm64.tar.gz";
++    "https://raw.githubusercontent.com/xiaomi-gold-iron/aera_recovery_xiaomi_gold/browser-sw/browser-sw-arm64.tar.gz";
 +constexpr uint64_t kBrowserSwBytes = 79582504ULL;
 +constexpr char kBrowserSwSha256[] =
 +    "80c93d4f72fb3cbd35410e0bf4ada28de03bdde1343a8b25f546337148c4c3d4";

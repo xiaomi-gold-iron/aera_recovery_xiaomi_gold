@@ -16,10 +16,10 @@ index ce3ca64..be8528f 100644
  constexpr char kLogTag[] = "AERAUpdate";
  constexpr char kStableCatalogUrl[] =
 -    "https://aera-recovery.com/catalog.json";
-+    "https://raw.githubusercontent.com/ayusc/recovery_xiaomi_gold/main/ota/catalog.json";
++    "https://raw.githubusercontent.com/xiaomi-gold-iron/aera_recovery_xiaomi_gold/main/ota/catalog.json";
  constexpr char kNightlyCatalogUrl[] =
 -    "https://aera-recovery.com/catalog-nightly.json";
-+    "https://raw.githubusercontent.com/ayusc/recovery_xiaomi_gold/main/ota/catalog.json";
++    "https://raw.githubusercontent.com/xiaomi-gold-iron/aera_recovery_xiaomi_gold/main/ota/catalog.json";
  constexpr char kCatalogPath[] = "/tmp/aera-update-catalog.json";
  constexpr char kUpdateRoot[] = "/sdcard/AERA/Updates";
  constexpr uint64_t kMaxCatalog = 1024 * 1024;
