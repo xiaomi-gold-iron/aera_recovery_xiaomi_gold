@@ -35,14 +35,14 @@ index 8f19ca3..70b4b27 100644
 +
 +std::string TargetPartitionForSlot(const std::string &slot) {
 +  const std::string s = slot == "b" ? "b" : "a";
++  if (access((std::string("/dev/block/by-name/vendor_boot_") + s).c_str(), R_OK | W_OK) == 0)
++    return "vendor_boot";
 +  if (access((std::string("/dev/block/by-name/init_boot_") + s).c_str(), R_OK | W_OK) == 0)
 +    return "init_boot";
 +  const std::string boot_block = std::string("/dev/block/by-name/boot_") + s;
 +  if (access(boot_block.c_str(), R_OK | W_OK) == 0 && BootImageHasRamdisk(boot_block))
 +    return "boot";
-+  if (access((std::string("/dev/block/by-name/vendor_boot_") + s).c_str(), R_OK | W_OK) == 0)
-+    return "vendor_boot";
-+  return "boot";
++  return "vendor_boot";
 +}
 +
 +std::string BlockForSlot(const std::string &slot, const std::string &partition) {
