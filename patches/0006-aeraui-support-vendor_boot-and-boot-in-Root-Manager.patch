@@ -1,5 +1,17 @@
+From 283debfac305ffdf38897707c6f34ee659290e5b Mon Sep 17 00:00:00 2001
+From: Ayus Chatterjee <ayuschatterjee2003@gmail.com>
+Date: Sat, 26 Dec 2026 16:27:18 +0530
+Subject: [PATCH] aeraui: support vendor_boot and boot in Root Manager
+
+Co-authored-by: Azad069 <azad_gulam@yahoo.com>
+---
+ aeraui/features/root/root_manager.cpp | 158 +++++++++++++++++++-------
+ aeraui/features/root/root_manager.hpp |   1 +
+ aeraui/scenes/root_manager_scene.cpp  |  34 ++++--
+ 3 files changed, 141 insertions(+), 52 deletions(-)
+
 diff --git a/aeraui/features/root/root_manager.cpp b/aeraui/features/root/root_manager.cpp
-index 8f19ca3..70b4b27 100644
+index 8f19ca3..80992be 100644
 --- a/aeraui/features/root/root_manager.cpp
 +++ b/aeraui/features/root/root_manager.cpp
 @@ -1106,8 +1106,47 @@ bool InstallManager(Provider provider, Progress &progress) {
@@ -413,3 +425,6 @@ index 4a24878..da464b8 100644
    lv_obj_set_pos(state->patch_status, 32, 28);
    state->patch_detail = Label(patch_card, "Checking for an existing root patch.",
                                &lv_font_montserrat_24, kMutedStrong);
+-- 
+2.43.0
+

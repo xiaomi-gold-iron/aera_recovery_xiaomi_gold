@@ -1,18 +1,27 @@
-From 3cd8895d7ce8d3160655bac64b6be1f0629e0a7f Mon Sep 17 00:00:00 2001
-From: ayusc <ayuschatterjee2003@gmail.com>
-Date: Wed, 2 Dec 2026 22:07:12 +0530
-Subject: [PATCH] aeraui: engine: match landscape software scanout rotation
- with touch
+From be9f530cbd1dc42f821ecbf2a13c67401cf92572 Mon Sep 17 00:00:00 2001
+From: Ayus Chatterjee <ayuschatterjee2003@gmail.com>
+Date: Sat, 26 Dec 2026 16:27:18 +0530
+Subject: [PATCH] aeraui: engine: tune scroll feel and fix landscape scanout
 
 ---
- aeraui/core/engine.cpp | 54 +++++++++++++++++++++++++++++++++++-------
- 1 file changed, 46 insertions(+), 8 deletions(-)
+ aeraui/core/engine.cpp | 57 +++++++++++++++++++++++++++++++++++-------
+ 1 file changed, 48 insertions(+), 9 deletions(-)
 
 diff --git a/aeraui/core/engine.cpp b/aeraui/core/engine.cpp
-index 08e6be9..3df0a58 100644
+index 01dd21e..3df0a58 100644
 --- a/aeraui/core/engine.cpp
 +++ b/aeraui/core/engine.cpp
-@@ -3875,16 +3875,54 @@ private:
+@@ -350,7 +350,8 @@ public:
+     /* LVGL's default 10% momentum decay feels abrupt with our normalized
+      * velocity history. Four percent keeps the release natural while the
+      * averaging in lv_indev prevents the old slingshot acceleration. */
+-    lv_indev_set_scroll_throw(pointer_device_, 4);
++    lv_indev_set_scroll_throw(pointer_device_, 12);
++    lv_indev_set_scroll_limit(pointer_device_, 4);
+ 
+     mouse_device_ = lv_indev_create();
+     if (!mouse_device_) { Shutdown(); return false; }
+@@ -3874,16 +3875,54 @@ private:
      // optional Adreno renderer cannot start. It deliberately favors a small,
      // dependency-free nearest-neighbour fallback over making recovery fail.
      const auto *source = reinterpret_cast<const uint32_t *>(pixels);

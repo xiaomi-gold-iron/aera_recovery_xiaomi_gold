@@ -1,12 +1,8 @@
-From f5e637528914614eb0a0350b8d460b51a7d52c57 Mon Sep 17 00:00:00 2001
-From: ayusc <ayuschatterjee2003@gmail.com>
-Date: Tue, 1 Dec 2026 15:20:34 +0530
-Subject: [PATCH 3/4] aeraui: lock_scene: optimize swipe to unlock threshold
+From 279860d68391898e33e85aaf33650715e80835e8 Mon Sep 17 00:00:00 2001
+From: Ayus Chatterjee <ayuschatterjee2003@gmail.com>
+Date: Sat, 26 Dec 2026 16:27:18 +0530
+Subject: [PATCH] aeraui: lock_scene: lower swipe to unlock threshold
 
-Reduce swipe-up drag threshold from 260dp to 80dp and widen X tolerance
-from 300dp to 450dp to make lock screen unlock instantaneous and fluid.
-
-Signed-off-by: ayusc <ayuschatterjee2003@gmail.com>
 ---
  aeraui/scenes/lock_scene.cpp | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)

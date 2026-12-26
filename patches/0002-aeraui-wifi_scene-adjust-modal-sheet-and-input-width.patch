@@ -1,14 +1,9 @@
-From 52e4fd08ceef43bc17bbc88ddbe9141996d33e67 Mon Sep 17 00:00:00 2001
-From: ayusc <ayuschatterjee2003@gmail.com>
-Date: Tue, 1 Dec 2026 15:20:34 +0530
-Subject: [PATCH 2/4] aeraui: wifi_scene: adjust modal sheet and input widths
- for 1080p
+From 8b9f6de501bfca454377e11d5cf7bfc90906dfb9 Mon Sep 17 00:00:00 2001
+From: Ayus Chatterjee <ayuschatterjee2003@gmail.com>
+Date: Sat, 26 Dec 2026 16:27:18 +0530
+Subject: [PATCH] aeraui: wifi_scene: adjust modal sheet and input widths for
+ 1080p
 
-Adjust hardcoded 1312px dialog sheet width to 1016px for 1080p displays.
-Prevent virtual keyboard, input fields, and action buttons from being
-truncated horizontally on FHD+ panels.
-
-Signed-off-by: ayusc <ayuschatterjee2003@gmail.com>
 ---
  aeraui/scenes/wifi_scene.cpp | 28 ++++++++++++++--------------
  1 file changed, 14 insertions(+), 14 deletions(-)

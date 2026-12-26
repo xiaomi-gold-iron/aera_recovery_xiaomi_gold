@@ -1,3 +1,14 @@
+From b641c85af11a3a99d27395c7233fdf0f97c9e77b Mon Sep 17 00:00:00 2001
+From: Ayus Chatterjee <ayuschatterjee2003@gmail.com>
+Date: Sat, 26 Dec 2026 16:27:18 +0530
+Subject: [PATCH] aera: fix bootloop after wiping metadata and userdata
+
+---
+ aeraui/platform/aera_backend.cpp | 52 ++++++++++++++++++++++++------
+ partition.cpp                    | 54 +++++++++++++++++++++-----------
+ partitions.hpp                   |  1 +
+ 3 files changed, 80 insertions(+), 27 deletions(-)
+
 diff --git a/aeraui/platform/aera_backend.cpp b/aeraui/platform/aera_backend.cpp
 index 97f6f14..e67264c 100644
 --- a/aeraui/platform/aera_backend.cpp
@@ -174,3 +185,6 @@ index 1efdb45..0a3882e 100644
  	void Set_Can_Be_Backed_Up(bool val);					  // Update whether the partition can be backed up or not
  	void Set_Can_Be_Wiped(bool val);					  // Update whether the partition can be wiped or not
  	void Set_Block_Device(std::string block_device);			  // Rebind after a logical mapper device changes
+-- 
+2.43.0
+

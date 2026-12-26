@@ -1,3 +1,14 @@
+From 1265f250f0056aa3553a31f89a3d0cf912ce349f Mon Sep 17 00:00:00 2001
+From: Ayus Chatterjee <ayuschatterjee2003@gmail.com>
+Date: Sat, 26 Dec 2026 16:27:18 +0530
+Subject: [PATCH] aeraui: lower min brightness and use perceptual curve
+
+---
+ aeraui/core/status_bar.cpp       |  6 +++---
+ aeraui/platform/aera_backend.cpp | 27 ++++++++++++++++++++-------
+ aeraui/scenes/tool_scene.cpp     |  4 ++--
+ 3 files changed, 25 insertions(+), 12 deletions(-)
+
 diff --git a/aeraui/core/status_bar.cpp b/aeraui/core/status_bar.cpp
 index 8b7dda5..dea9c47 100644
 --- a/aeraui/core/status_bar.cpp
@@ -23,7 +34,7 @@ index 8b7dda5..dea9c47 100644
      snprintf(text, sizeof(text), "%d%%", brightness);
      i18n::BindLabel(state->brightness_value, text);
 diff --git a/aeraui/platform/aera_backend.cpp b/aeraui/platform/aera_backend.cpp
-index 13235b8..1a2781a 100644
+index e67264c..2d66e27 100644
 --- a/aeraui/platform/aera_backend.cpp
 +++ b/aeraui/platform/aera_backend.cpp
 @@ -2288,16 +2288,29 @@ void RecoverySetScreenTimeout(int seconds) {
@@ -113,3 +124,6 @@ index fb0cf60..73e798c 100644
    RangeSlider(slider);
    lv_obj_add_event_cb(slider, [](lv_event_t *event) {
      const auto code = lv_event_get_code(event);
+-- 
+2.43.0
+
