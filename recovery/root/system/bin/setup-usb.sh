@@ -17,6 +17,28 @@ log_msg "USB setup guardian starting..."
 log_msg "kernel_init_done: $(cat /sys/module/musb_hdrc/parameters/kernel_init_done 2>/dev/null)"
 log_msg "UDC devices: $(ls /sys/class/udc 2>/dev/null)"
 
+usb_cfg=$(getprop sys.usb.config)
+log_msg "Current sys.usb.config: '$usb_cfg'"
+if [ "$usb_cfg" = "fastboot" ]; then
+    [ "$(getprop init.svc.fastbootd)" != "running" ] && start fastbootd
+    for i in $(seq 1 50); do
+        [ "$(getprop sys.usb.ffs.ready)" = "1" ] && break
+        sleep 0.1
+    done
+    udc_state=$(cat /config/usb_gadget/g1/UDC 2>/dev/null)
+    if [ "$udc_state" != "musb-hdrc" ] && [ -d /config/usb_gadget/g1 ]; then
+        rm -f /config/usb_gadget/g1/configs/b.1/f1 /config/usb_gadget/g1/configs/b.1/f2 /config/usb_gadget/g1/configs/b.1/f3 2>/dev/null
+        ln -s /config/usb_gadget/g1/functions/ffs.fastboot /config/usb_gadget/g1/configs/b.1/f1 2>/dev/null
+        echo 0x18D1 > /config/usb_gadget/g1/idVendor 2>/dev/null
+        echo 0xD00D > /config/usb_gadget/g1/idProduct 2>/dev/null
+        echo "fastboot" > /config/usb_gadget/g1/configs/b.1/strings/0x409/configuration 2>/dev/null
+        echo "musb-hdrc" > /config/usb_gadget/g1/UDC 2>/dev/null
+        setprop sys.usb.state fastboot
+    fi
+    log_msg "Fastbootd USB setup complete."
+    exit 0
+fi
+
 # Wait up to 5s for adbd to write descriptors to FunctionFS
 for i in $(seq 1 50); do
     if [ "$(getprop sys.usb.ffs.ready)" = "1" ]; then

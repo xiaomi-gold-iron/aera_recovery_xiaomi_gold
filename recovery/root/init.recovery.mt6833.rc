@@ -219,6 +219,8 @@ on boot
     start load-ts-drv
     start load-wifi-drv
     start setup-usb
+
+on boot && property:sys.usb.config=adb
     setprop sys.usb.config none
     setprop sys.usb.config adb
 
